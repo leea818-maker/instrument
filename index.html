@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Instrument</title>
+
+<style>
+
+    body {
+        margin: 0;
+        background-color: #f0ebd8;
+        color: #20201c;
+        font-family: Helvetica, Arial, sans-serif;
+    }
+
+    h1 {
+        position: absolute;
+        top: 20px;
+        left: 30px;
+        font-size: 15px;
+        font-weight: normal;
+        letter-spacing: 4px;
+    }
+
+    .number {
+        position: absolute;
+        top: 35px;
+        right: 30px;
+        font-size: 11px;
+    }
+
+    .description {
+        position: absolute;
+        bottom: 25px;
+        left: 30px;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .instruction {
+        position: absolute;
+        bottom: 25px;
+        right: 30px;
+        font-size: 10px;
+        letter-spacing: 2px;
+        cursor: pointer;
+        background: none;
+        border: 0;
+        color: inherit;
+        z-index: 2;
+    }
+
+    .score {
+        position: absolute;
+        top: 12%;
+        left: 3%;
+        width: 94%;
+        height: 74%;
+    }
+
+    /* Circles */
+
+    .dot {
+        position: absolute;
+        border-radius: 50%;
+        background-color: #20201c;
+        cursor: crosshair;
+        transition: 0.4s;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Times New Roman", serif;
+        box-sizing: border-box;
+        transform: translate(-50%, -50%);
+    }
+
+    .tiny {
+        width: 8px;
+        height: 8px;
+    }
+
+    .small {
+        width: 20px;
+        height: 20px;
+    }
+
+    .medium {
+        width: 45px;
+        height: 45px;
+        font-size: 25px;
+    }
+
+    .large {
+        width: 80px;
+        height: 80px;
+        font-size: 40px;
+    }
+
+    .huge {
+        width: 120px;
+        height: 120px;
+        font-size: 55px;
+    }
+
+    .outline {
+        background-color: #ebe5cf;
+        border: 1px solid #20201c;
+    }
+
+    .ring {
+        background-color: #ebe5cf;
+        border: 5px double #20201c;
+    }
+
+    .dot:hover {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 0.6;
+    }
+
+    /* Straight lines */
+
+    .line {
+        position: absolute;
+        height: 1px;
+        background-color: #20201c;
+        pointer-events: none;
+    }
+
+    /* Curved lines */
+
+    .curve {
+        position: absolute;
+        border: 1px solid #20201c;
+        border-color: #20201c transparent transparent transparent;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    /* Cross symbols */
+
+    .cross {
+        position: absolute;
+        font-family: "Times New Roman", serif;
+        font-size: 35px;
+        pointer-events: none;
+    }
+
+</style>
+</head>
+
+<body>
+
+    <h1> INSTRUMENT</h1>
+
+    <div class="number">SCORE NO. 01</div>
+
+    <div class="description">
+        INSPIRED BY Benjamin Patterson: »String Music« (1960)
+    </div>
+
+    <button class="instruction" onclick="startSound()">
+        CLICK TO BEGIN
+    </button>
+
+    <div class="score">
+
+        <!-- Straight lines -->
+
+        <div class="line" style="top:24%; left:8%; width:20%; transform:rotate(-25deg);"></div>
+        <div class="line" style="top:36%; left:23%; width:15%; transform:rotate(55deg);"></div>
+        <div class="line" style="top:45%; left:8%; width:13%;"></div>
+        <div class="line" style="top:45%; left:8%; width:13%; transform:rotate(90deg);"></div>
+        <div class="line" style="top:25%; left:58%; width:17%; transform:rotate(-35deg);"></div>
+        <div class="line" style="top:27%; left:58%; width:17%; transform:rotate(-35deg);"></div>
+        <div class="line" style="top:29%; left:58%; width:17%; transform:rotate(-35deg);"></div>
+        <div class="line" style="top:66%; left:65%; width:20%; transform:rotate(30deg);"></div>
+        <div class="line" style="top:68%; left:65%; width:20%; transform:rotate(30deg);"></div>
+        <div class="line" style="top:70%; left:20%; width:15%; transform:rotate(-40deg);"></div>
+        <div class="line" style="top:51%; left:43%; width:12%; transform:rotate(45deg);"></div>
+        <div class="line" style="top:51%; left:43%; width:12%; transform:rotate(-45deg);"></div>
+
+
+        <!-- swirls -->
+
+        <div class="curve" style="top:15%; left:5%; width:40%; height:30%; transform:rotate(-10deg);"></div>
+        <div class="curve" style="top:20%; left:45%; width:45%; height:35%; transform:rotate(15deg);"></div>
+        <div class="curve" style="top:45%; left:10%; width:35%; height:30%; transform:rotate(170deg);"></div>
+        <div class="curve" style="top:55%; left:45%; width:40%; height:30%; transform:rotate(-15deg);"></div>
+        <div class="curve" style="top:65%; left:35%; width:35%; height:20%; transform:rotate(180deg);"></div>
+        <div class="curve" style="top:30%; left:50%; width:20%; height:40%; transform:rotate(70deg);"></div>
+
+
+        <!-- Symbols -->
+
+        <div class="cross" style="top:17%; left:34%;">+</div>
+        <div class="cross" style="top:56%; left:25%;">×</div>
+        <div class="cross" style="top:38%; left:78%;">+</div>
+        <div class="cross" style="top:77%; left:61%;">×</div>
+
+
+        <!-- left side dots -->
+
+        <div class="dot large outline" style="top:19%; left:10%;" onmouseenter="hoverSound('a', 0.6)" onclick="playSound('a', 0.6)">A</div>
+        <div class="dot tiny" style="top:14%; left:21%;"></div>
+        <div class="dot medium" style="top:24%; left:27%;"></div>
+        <div class="dot small outline" style="top:32%; left:8%;" onmouseenter="hoverSound('h', 0.3)" onclick="playSound('h', 0.3)"></div>
+        <div class="dot huge ring" style="top:38%; left:12%;" onmouseenter="hoverSound('b', 0.8)" onclick="playSound('b', 0.8)">B</div>
+        <div class="dot small" style="top:35%; left:25%;"></div>
+        <div class="dot large outline" style="top:43%; left:29%;" onmouseenter="hoverSound('c', 0.6)" onclick="playSound('c', 0.6)">C</div>
+        <div class="dot tiny outline" style="top:53%; left:8%;" onmouseenter="hoverSound('i', 0.2)" onclick="playSound('i', 0.2)"></div>
+        <div class="dot medium outline" style="top:62%; left:9%;" onmouseenter="hoverSound('j', 0.4)" onclick="playSound('j', 0.4)">×</div>
+        <div class="dot large" style="top:70%; left:17%;"></div>
+        <div class="dot tiny" style="top:65%; left:25%;"></div>
+        <div class="dot medium ring" style="top:75%; left:30%;" onmouseenter="hoverSound('k', 0.4)" onclick="playSound('k', 0.4)"></div>
+
+        <!-- middle dots-->
+
+        <div class="dot medium outline" style="top:13%; left:40%;" onmouseenter="hoverSound('d', 0.4)" onclick="playSound('d', 0.4)">D</div>
+        <div class="dot small" style="top:19%; left:48%;"></div>
+        <div class="dot huge outline" style="top:35%; left:43%;" onmouseenter="hoverSound('e', 0.8)" onclick="playSound('e', 0.8)">E</div>
+        <div class="dot tiny outline" style="top:30%; left:55%;" onmouseenter="hoverSound('l', 0.2)" onclick="playSound('l', 0.2)"></div>
+        <div class="dot small outline" style="top:52%; left:39%;" onmouseenter="hoverSound('m', 0.3)" onclick="playSound('m', 0.3)"></div>
+        <div class="dot medium" style="top:60%; left:46%;"></div>
+        <div class="dot large ring" style="top:68%; left:50%;" onmouseenter="hoverSound('f', 0.6)" onclick="playSound('f', 0.6)">F</div>
+        <div class="dot tiny" style="top:80%; left:43%;"></div>
+        <div class="dot medium outline" style="top:79%; left:58%;" onmouseenter="hoverSound('n', 0.4)" onclick="playSound('n', 0.4)">×</div>
+
+        <!-- right side dots-->
+
+        <div class="dot large outline" style="top:15%; left:61%;" onmouseenter="hoverSound('g', 0.6)" onclick="playSound('g', 0.6)">G</div>
+        <div class="dot small" style="top:12%; left:73%;"></div>
+        <div class="dot medium ring" style="top:20%; left:81%;" onmouseenter="hoverSound('o', 0.4)" onclick="playSound('o', 0.4)"></div>
+        <div class="dot tiny outline" style="top:28%; left:90%;" onmouseenter="hoverSound('p', 0.2)" onclick="playSound('p', 0.2)"></div>
+        <div class="dot large" style="top:35%; left:65%;"></div>
+        <div class="dot medium outline" style="top:40%; left:75%;" onmouseenter="hoverSound('q', 0.4)" onclick="playSound('q', 0.4)">×</div>
+        <div class="dot huge ring" style="top:46%; left:85%;" onmouseenter="hoverSound('a', 0.8)" onclick="playSound('a', 0.8)">A</div>
+        <div class="dot tiny outline" style="top:55%; left:62%;" onmouseenter="hoverSound('r', 0.2)" onclick="playSound('r', 0.2)"></div>
+        <div class="dot medium" style="top:58%; left:70%;"></div>
+        <div class="dot small outline" style="top:61%; left:79%;" onmouseenter="hoverSound('s', 0.3)" onclick="playSound('s', 0.3)"></div>
+        <div class="dot huge outline" style="top:69%; left:72%;" onmouseenter="hoverSound('b', 0.8)" onclick="playSound('b', 0.8)">B</div>
+        <div class="dot medium ring" style="top:76%; left:88%;" onmouseenter="hoverSound('t', 0.4)" onclick="playSound('t', 0.4)"></div>
+        <div class="dot tiny" style="top:82%; left:94%;"></div>
+
+        <!-- additional scattered sounds -->
+
+        <div class="dot small outline" style="top:27%; left:37%;" onmouseenter="hoverSound('u', 0.3)" onclick="playSound('u', 0.3)"></div>
+        <div class="dot tiny outline" style="top:57%; left:34%;" onmouseenter="hoverSound('v', 0.2)" onclick="playSound('v', 0.2)"></div>
+        <div class="dot small outline" style="top:18%; left:55%;" onmouseenter="hoverSound('w', 0.3)" onclick="playSound('w', 0.3)"></div>
+        <div class="dot medium outline" style="top:56%; left:56%;" onmouseenter="hoverSound('x', 0.4)" onclick="playSound('x', 0.4)">×</div>
+        <div class="dot tiny outline" style="top:72%; left:7%;" onmouseenter="hoverSound('y', 0.2)" onclick="playSound('y', 0.2)"></div>
+        <div class="dot small outline" style="top:33%; left:94%;" onmouseenter="hoverSound('z', 0.3)" onclick="playSound('z', 0.3)"></div>
+
+    </div>
+
+
+<script>
+
+    var started = false;
+
+    function startSound() {
+        playSound("a", 0.5);
+    }
+
+    function hoverSound(letter, volume) {
+        if (started == true) {
+            playSound(letter, volume);
+        }
+    }
+
+    function playSound(letter, volume) {
+
+        var sound = new Audio("sounds/" + letter + ".wav");
+
+        sound.volume = volume;
+
+        sound.play().then(function () {
+
+            started = true;
+
+            document.querySelector(".instruction").innerHTML =
+                "FOLLOW NO PARTICULAR PATH.";
+
+        }).catch(function (error) {
+
+            document.querySelector(".instruction").innerHTML =
+                "SOUND BLOCKED OR MISSING — CLICK TO RETRY.";
+
+            console.log(error);
+
+        });
+    }
+
+</script>
+
+</body>
+</html>
